@@ -29,11 +29,9 @@ void EnemyBullet::Update()
 
 	//Player‚Æ‚Ì“–‚½‚è”»’è
 	Player* p = FindGameObject<Player>();//Player1‘Ì‚ð’Šo
-	if (p != nullptr ) {//player‚ª‘¶Ý‚µ‚Ä‚¢‚é‚©
-		if (p->Collide_Player_EnemyBullet(position, 16.0f)) {
+		if (p->Collide_Player_EnemyBullet(position, 4)) {
 			DestroyMe();
 		}
-	}
 }
 
 void EnemyBullet::Draw()

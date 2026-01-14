@@ -11,5 +11,4 @@ public:
 	~PlayScene();
 	void Update() override;
 	void Draw() override;
-	void RespawnEnemy();
 };

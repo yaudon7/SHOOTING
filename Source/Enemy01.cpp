@@ -3,6 +3,7 @@
 #include <cmath>
 #include "EnemyBullet.h"
 #include "Screen.h"
+#include "EnemyBroken.h"
 
 Enemy01::Enemy01()
 {
@@ -60,7 +61,7 @@ void Enemy01::Update()
 void Enemy01::Draw()
 {
 	DrawRectGraph((int)position.x, (int)position.y, 32 * 0, 0, 32, 32, hImage, TRUE);
-	DrawCircle(position.x + 16, position.y + 16, 16, 0xff, 0);
+	DrawCircle(position.x + 16, position.y + 16, 16, 0xff, 0);// 当たり判定表示用
 }
 
 bool Enemy01::Collide_Enemy_PlayerBullet(VECTOR3 center, float radius)
@@ -73,6 +74,7 @@ bool Enemy01::Collide_Enemy_PlayerBullet(VECTOR3 center, float radius)
 	VECTOR3 vec = center - myCenter;
 	float dist = vec.Size();
 	if (16.0f + radius > dist) {
+		new EnemyBroken(position.x, position.y);// 敵破壊エフェクト生成
 		DestroyMe();
 		return true;
 	}
