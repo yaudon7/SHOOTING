@@ -23,6 +23,14 @@ PlayScene::~PlayScene()
 
 void PlayScene::Update()
 {
+	// “G‚ª‘S–Å‚µ‚Ä‚¢‚½‚çÄoŒ»‚³‚¹‚é
+	auto enemies = FindGameObjects<Enemy01>();
+	if (enemies.size()== 0)
+	{
+		new Enemy01(1000.0f, -100.0f, 0, 2);
+		new Enemy01(1000.0f, -132.0f, 0, 2);
+	}
+
 	if (CheckHitKey(KEY_INPUT_T)) {
 		SceneManager::ChangeScene("TITLE");
 	}

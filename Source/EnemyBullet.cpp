@@ -14,6 +14,10 @@ EnemyBullet::EnemyBullet(int x, int y)
 	assert(hImage > 0);
 	position = VECTOR3(x, y, 0);
 	Player* p = FindGameObject<Player>();
+	if (p == nullptr)
+	{
+		velocity = VECTOR3(0, 1, 0);
+	}
 	VECTOR3 pPos = p->GetPosition();//プレイヤーの座標
 	velocity = pPos - position;
 	velocity = velocity.Normalize();//長さを１にする
@@ -29,7 +33,7 @@ void EnemyBullet::Update()
 
 	//Playerとの当たり判定
 	Player* p = FindGameObject<Player>();//Player1体を抽出
-		if (p->Collide_Player_EnemyBullet(position, 4)) {
+		if (p != nullptr && p->Collide_Player_EnemyBullet(position, 4)) {
 			DestroyMe();
 		}
 }

@@ -13,4 +13,6 @@ public:
 private:
 	int hImage;
 	VECTOR3 position;
+	bool dead = false;
+	int counter = 0;
 };

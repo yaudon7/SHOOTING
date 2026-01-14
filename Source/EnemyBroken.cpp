@@ -27,6 +27,7 @@ void EnemyBroken::Update()
 
 void EnemyBroken::Draw()
 {
+	//pat:pattern(アニメーションのコマ)
 	int pat = counter / 2;
 	//アニメーションで表示
 	DrawRectGraph((int)position.x, (int)position.y, 64 * pat, 0, 64, 64, hImage, TRUE);
