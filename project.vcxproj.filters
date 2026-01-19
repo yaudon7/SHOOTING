@@ -68,6 +68,7 @@
     <ClCompile Include="Source\EnemyBroken.cpp">
       <Filter>PlayScene</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Enemy02.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Screen.h" />
@@ -148,6 +149,9 @@
       <Filter>PlayScene</Filter>
     </ClInclude>
     <ClInclude Include="Source\EnemyBroken.h">
+      <Filter>PlayScene</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Enemy02.h">
       <Filter>PlayScene</Filter>
     </ClInclude>
   </ItemGroup>

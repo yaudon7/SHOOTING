@@ -155,6 +155,7 @@
     <ClInclude Include="Library\Time.h" />
     <ClInclude Include="Source\BootScene.h" />
     <ClInclude Include="Source\Enemy01.h" />
+    <ClInclude Include="Source\Enemy02.h" />
     <ClInclude Include="Source\EnemyBroken.h" />
     <ClInclude Include="Source\EnemyBullet.h" />
     <ClInclude Include="Source\Player.h" />
@@ -181,6 +182,7 @@
     <ClCompile Include="Library\Time.cpp" />
     <ClCompile Include="Source\BootScene.cpp" />
     <ClCompile Include="Source\Enemy01.cpp" />
+    <ClCompile Include="Source\Enemy02.cpp" />
     <ClCompile Include="Source\EnemyBroken.cpp" />
     <ClCompile Include="Source\EnemyBullet.cpp" />
     <ClCompile Include="Source\Player.cpp" />

@@ -2,19 +2,14 @@
 #include "Player.h"
 #include "Enemy01.h"
 #include "Time.h"
+#include "Enemy02.h"
 
 PlayScene::PlayScene()
 {
 	new Player();
 
-	new Enemy01(1000.0f,-100.0f,0,2);
-	new Enemy01(1000.0f, -132.0f,0,2);
-	/*new Enemy01(1000.0f, -148.0f,0,2);
-	new Enemy01(1000.0f, -164.0f,0,2);
-	new Enemy01(200.0f, -100.0f,0,2);
-	new Enemy01(200.0f, -132.0f,0,2);
-	new Enemy01(200.0f, -148.0f,0,2);
-	new Enemy01(200.0f, -164.0f,0,2);*/
+	new Enemy01(500.0f,400.0f,0,2);
+
 }
 
 PlayScene::~PlayScene()

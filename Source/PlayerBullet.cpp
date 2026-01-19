@@ -1,6 +1,7 @@
 #include "PlayerBullet.h"
 #include <assert.h>
 #include "Enemy01.h"
+#include "Enemy02.h"
 
 PlayerBullet::PlayerBullet()
 {
@@ -24,9 +25,17 @@ void PlayerBullet::Update()
 	if (position.y < -8.0f) DestroyMe();
 
 	//Enemy01‚Æ‚Ì“–‚½‚è”»’è
-	auto enemies = FindGameObjects<Enemy01>();//‚·‚×‚Ä‚Ì“G‚ğ’Šo
-	for(Enemy01* e : enemies) {//“G‚ªe‚É“ü‚é
+	auto enemies01 = FindGameObjects<Enemy01>();//‚·‚×‚Ä‚Ì“G‚ğ’Šo
+	for(Enemy01* e : enemies01) {//“G‚ªe‚É“ü‚é
 		if (e->Collide_Enemy_PlayerBullet(position, 4.0f)) {
+			DestroyMe();
+		}
+	}
+
+	//Enemy02‚Æ‚Ì“–‚½‚è”»’è
+	auto enemies02 = FindGameObjects<Enemy02>();
+	for (Enemy02* e2 : enemies02) {
+		if (e2->Collide_Enemy02_PlayerBullet(position, 4.0f)) {
 			DestroyMe();
 		}
 	}

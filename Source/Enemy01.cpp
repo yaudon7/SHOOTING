@@ -25,11 +25,11 @@ Enemy01::~Enemy01()
 
 void Enemy01::Update()
 {
-	static int dir = 1;
+	/*static int dir = 1;
 	const float LEFT_LIMIT = 16.0f;
-	const float RIGHT_LIMIT = Screen::WIDTH - 16.0f;
+	const float RIGHT_LIMIT = Screen::WIDTH - 16.0f;*/
 	counter += 1;
-	if (counter >= 30) {
+	if (counter >= 60) {
 		new EnemyBullet(position.x, position.y);
 		counter = 0;
 	}
@@ -51,16 +51,17 @@ void Enemy01::Update()
 		}
 	}*/
 
-	position.y += velosity_.y;
+	/*position.y += velosity_.y;
 	if (position.y > Screen::HEIGHT) DestroyMe();
 
 	position.x += velosity_.x;
-	if (position.x > Screen::WIDTH)  DestroyMe();
+	if (position.x > Screen::WIDTH)  DestroyMe();*/
 }
 
 void Enemy01::Draw()
 {
-	DrawRectGraph((int)position.x, (int)position.y, 32 * 0, 0, 32, 32, hImage, TRUE);
+	int pat = counter / 10;//アニメーションの早さをちょうど良く
+	DrawRectGraph((int)position.x, (int)position.y, 32 * pat, 0, 32, 32, hImage, TRUE);
 	DrawCircle(position.x + 16, position.y + 16, 16, 0xff, 0);// 当たり判定表示用
 }
 
