@@ -1,0 +1,42 @@
+#include "EnemyBullet.h"
+#include "Engine/Model.h"
+#include "Engine/Input.h"
+
+EnemyBullet::EnemyBullet(GameObject* parent)
+	:GameObject(parent,"EnemyBullet"),
+	 hModel_(-1),
+	shootDirection_(0.0f, 0.0f, 0.0f),
+	speed_(0.0f)
+{
+}
+
+EnemyBullet::~EnemyBullet()
+{
+}
+
+void EnemyBullet::Initialize()
+{
+	hModel_ = Model::Load("EnemyBullet.fbx");
+	assert(hModel_ >= 0);
+
+	speed_ = 0.5f;
+
+	transform_.scale_ = { 0.7f,0.7f,0.7f };
+}
+
+void EnemyBullet::Update()
+{
+	transform_.position_.x -= shootDirection_.x * speed_;
+	transform_.position_.y -= shootDirection_.y * speed_;
+	transform_.position_.z -= shootDirection_.z * speed_;
+}
+
+void EnemyBullet::Draw()
+{
+	Model::SetTransform(hModel_, transform_);
+	Model::Draw(hModel_);
+}
+
+void EnemyBullet::Release()
+{
+}

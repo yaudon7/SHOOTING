@@ -1,0 +1,26 @@
+#pragma once
+#include "Engine/GameObject.h"
+
+class PlayerBullet;
+
+class Player :
+    public GameObject
+{
+public:
+    Player(GameObject* parent);
+
+    ~Player();
+
+    void Initialize() override;
+
+    void Update() override;
+
+    void Draw() override;
+
+    void Release() override;
+private:
+	int hModel_;//モデルのハンドル
+	PlayerBullet* pBullet_;//弾のオブジェクト
+	XMFLOAT3 shootDirection_;//弾の発射方向
+};
+
