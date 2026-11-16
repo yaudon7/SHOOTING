@@ -29,6 +29,11 @@ void EnemyBullet::Update()
 	transform_.position_.x -= shootDirection_.x * speed_;
 	transform_.position_.y -= shootDirection_.y * speed_;
 	transform_.position_.z -= shootDirection_.z * speed_;
+
+	if (transform_.position_.z < -100.0f)
+	{
+		KillMe();
+	}
 }
 
 void EnemyBullet::Draw()

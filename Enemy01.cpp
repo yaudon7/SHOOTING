@@ -25,7 +25,7 @@ void Enemy01::Initialize()
 	hModel_ = Model::Load("Enemy.fbx");
 	assert(hModel_ >= 0);
 
-	transform_.position_ = { 0.0f,-2.0f,20.0f };
+	transform_.position_ = { 0.0f,-2.0f,40.0f };
 
 	speed_ = 0.1f;
 
