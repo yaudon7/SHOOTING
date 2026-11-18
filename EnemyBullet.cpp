@@ -12,6 +12,7 @@ EnemyBullet::EnemyBullet(GameObject* parent)
 
 EnemyBullet::~EnemyBullet()
 {
+	Release();
 }
 
 void EnemyBullet::Initialize()
@@ -30,7 +31,7 @@ void EnemyBullet::Initialize()
 void EnemyBullet::Update()
 {
 	transform_.position_.x -= shootDirection_.x * speed_;
-	transform_.position_.y -= shootDirection_.y * speed_;
+	transform_.position_.y += shootDirection_.y * speed_;
 	transform_.position_.z -= shootDirection_.z * speed_;
 
 	if (transform_.position_.z < -100.0f)
@@ -47,4 +48,9 @@ void EnemyBullet::Draw()
 
 void EnemyBullet::Release()
 {
+	if (hModel_ >= 0)
+	{
+		Model::Release(hModel_);
+		hModel_ = -1;
+	}
 }

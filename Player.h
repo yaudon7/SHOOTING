@@ -22,5 +22,6 @@ private:
 	int hModel_;//モデルのハンドル
 	PlayerBullet* pBullet_;//弾のオブジェクト
 	XMFLOAT3 shootDirection_;//弾の発射方向
+    int HP_;//体力
 };
 

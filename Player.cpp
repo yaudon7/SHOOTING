@@ -12,15 +12,17 @@ namespace
 }
 
 Player::Player(GameObject* parent)
-	:GameObject(parent, "Player"),
+    :GameObject(parent, "Player"),
     hModel_(-1),
     pBullet_(nullptr),
-    shootDirection_(0.0f, 0.0f, 0.0f)
+    shootDirection_(0.0f, 0.0f, 0.0f),
+    HP_(5)
 {
 }
 
 Player::~Player()
 {
+    Release();
 }
 
 void Player::Initialize()
@@ -28,17 +30,24 @@ void Player::Initialize()
 	hModel_ = Model::Load("Player.fbx");
 	assert(hModel_ >= 0);
 
-	transform_.position_ = { 0.0f,-2.0f,-3.0f };
+	transform_.position_ = { 0.0f,-2.0f,-5.0f };
 	transform_.rotate_ = { 0.0f,-180.0f,0.0f };
+
+    Collider* collider = new SphereCollider({ 0.0f,0.0f,0.0f }, 1.0f);
+    AddCollider(collider);
 }
 
 void Player::Update()
 {
-    // 左クリックしたとき
+    //-----------------------------------------------------
+    // 弾を発射
+    // ----------------------------------------------------
+      // 左クリックしたとき
     if (Input::IsMouseButtonDown(0))
     {
-        // マウスカーソルの画面座標を取得
+         // マウスカーソルの画面座標を取得
         XMFLOAT3 mousePosition = Input::GetMousePosition();
+
 
         // スクリーン座標
         XMFLOAT3 nearScreen(
@@ -119,6 +128,56 @@ void Player::Update()
         pBullet->SetPosition({ 0.0f, 0.0f, 0.0f });
         pBullet->SetDirection(shootDirection_);
     }
+    //-------------------------------------------------------------
+    //PlayerとEnemyBulletの衝突処理
+    //-------------------------------------------------------------
+    std::list<GameObject*>* children = GetParent()->GetChildList();
+
+    for (auto it = children->begin(); it != children->end();it++)
+    {
+        GameObject* obj = *it;
+
+        if (obj == nullptr || obj->IsDead())
+            continue;
+
+        if (obj->GetObjectName() != "Enemy01")
+            continue;
+
+        std::list<GameObject*>* enemyChildren = obj->GetChildList();
+
+        for (auto eBulletIt = enemyChildren->begin(); eBulletIt != enemyChildren->end(); eBulletIt++)
+        {
+            GameObject* eBullet = *eBulletIt;
+
+            if (eBullet->GetObjectName() != "EnemyBullet")
+                continue;
+
+            if (IsHitDistance(eBullet, 1.0f))
+            {
+                HP_--;
+                eBullet->KillMe();
+            }
+        }
+    }
+    //---------------------------------------------------
+    //移動処理
+    //---------------------------------------------------
+    if (Input::IsKey(DIK_UP))
+    {
+        transform_.position_.y += 0.03f;
+    }
+    if (Input::IsKey(DIK_DOWN))
+    {
+        transform_.position_.y -= 0.03f;
+    }
+    if (Input::IsKey(DIK_RIGHT))
+    {
+        transform_.position_.x += 0.03f;
+    }
+    if (Input::IsKey(DIK_LEFT))
+    {
+        transform_.position_.x -= 0.03f;
+    }
 }
 
 void Player::Draw()
@@ -129,5 +188,10 @@ void Player::Draw()
 
 void Player::Release()
 {
+    if (hModel_ >= 0)
+    {
+        Model::Release(hModel_);
+        hModel_ = -1;
+    }
 }
 

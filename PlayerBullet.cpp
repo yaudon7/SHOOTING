@@ -91,4 +91,9 @@ void PlayerBullet::Draw()
 
 void PlayerBullet::Release()
 {
+	if (hModel_ >= 0)
+	{
+		Model::Release(hModel_);
+		hModel_ = -1;
+	}
 }

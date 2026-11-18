@@ -18,6 +18,7 @@ Enemy01::Enemy01(GameObject* parent)
 
 Enemy01::~Enemy01()
 {
+	Release();
 }
 
 void Enemy01::Initialize()
@@ -150,4 +151,9 @@ void Enemy01::Draw()
 
 void Enemy01::Release()
 {
+	if (hModel_ >= 0)
+	{
+		Model::Release(hModel_);
+		hModel_ = -1;
+	}
 }
