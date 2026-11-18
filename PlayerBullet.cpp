@@ -13,6 +13,7 @@ PlayerBullet::PlayerBullet(GameObject* parent)
 
 PlayerBullet::~PlayerBullet()
 {
+	Release();
 }
 
 void PlayerBullet::Initialize()
@@ -67,13 +68,15 @@ void PlayerBullet::Update()
 			}
 		}
 	}
-
-
+	//--------------------------------------------------
+	//移動処理
+	//--------------------------------------------------
 	transform_.position_.x += shootDirection_.x * speed_;
 	transform_.position_.y += shootDirection_.y * speed_;
 	transform_.position_.z += shootDirection_.z * speed_;
-
-
+	//-----------------------------------
+	//削除処理
+	//-----------------------------------
 	if (transform_.position_.z > 1000.0f)
 	{
 		KillMe();
