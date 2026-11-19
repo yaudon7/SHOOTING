@@ -5,6 +5,7 @@
 #include "Engine/Camera.h"
 #include "Engine/Direct3D.h"
 #include <DirectXMath.h>
+#include <cmath>
 
 namespace
 {
@@ -16,7 +17,11 @@ Player::Player(GameObject* parent)
     hModel_(-1),
     pBullet_(nullptr),
     shootDirection_(0.0f, 0.0f, 0.0f),
-    HP_(5)
+    HP_(0),
+    maxSpeed_(0),
+    acceleration_(0.0f),
+    deceleration_(0.0f),
+    velocity_(0.0f,0.0f,0.0f)
 {
 }
 
@@ -35,17 +40,28 @@ void Player::Initialize()
 
     Collider* collider = new SphereCollider({ 0.0f,0.0f,0.0f }, 1.0f);
     AddCollider(collider);
+
+    HP_ = 5;
+    maxSpeed_ = 8.0f;
+    acceleration_ = 4.0f;
+    deceleration_ = 4.0f;
 }
 
 void Player::Update()
 {
+    //仮のdeltaTime
+    float dt = 1.0f / 60.0f;
+
+    //入力した方向
+    XMFLOAT3 inputDirection = { 0.0f,0.0f,0.0f };
+
     //-----------------------------------------------------
     // 弾を発射
     // ----------------------------------------------------
       // 左クリックしたとき
     if (Input::IsMouseButtonDown(0))
     {
-         // マウスカーソルの画面座標を取得
+        // マウスカーソルの画面座標を取得
         XMFLOAT3 mousePosition = Input::GetMousePosition();
 
 
@@ -162,22 +178,38 @@ void Player::Update()
     //---------------------------------------------------
     //移動処理
     //---------------------------------------------------
-    if (Input::IsKey(DIK_UP))
+    if (Input::IsKey(DIK_W))
     {
-        transform_.position_.y += 0.03f;
+        inputDirection.y += 1.0f;
     }
-    if (Input::IsKey(DIK_DOWN))
+    if (Input::IsKey(DIK_S))
     {
-        transform_.position_.y -= 0.03f;
+        inputDirection.y -= 1.0f;
     }
-    if (Input::IsKey(DIK_RIGHT))
+    if (Input::IsKey(DIK_D))
     {
-        transform_.position_.x += 0.03f;
+        inputDirection.x += 1.0f;
     }
-    if (Input::IsKey(DIK_LEFT))
+    if (Input::IsKey(DIK_A))
     {
-        transform_.position_.x -= 0.03f;
+        inputDirection.x -= 1.0f;
     }
+
+    //入力方向の正規化(斜め移動が速くなる防止）
+    float inputLength = { sqrtf(inputDirection.x * inputDirection.x +
+                                inputDirection.y * inputDirection.y)
+    };
+    inputDirection.x /= inputLength;
+    inputDirection.y /= inputLength;
+
+    //速度を計算（加速）
+    velocity_.x = inputDirection.x * acceleration_ * dt;
+    velocity_.y = inputDirection.y * acceleration_ * dt;
+
+    if (velocity_.x > maxSpeed_)
+          velocity_.x = maxSpeed_;
+    if (velocity_.y > maxSpeed_)
+          velocity_.y = maxSpeed_;
 }
 
 void Player::Draw()

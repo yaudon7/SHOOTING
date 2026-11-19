@@ -1,6 +1,9 @@
 #pragma once
 #include "Engine/GameObject.h"
 
+class Player;
+class Enemy01;
+
 //テストシーンを管理するクラス
 class TestScene : public GameObject
 {
@@ -20,4 +23,7 @@ public:
 
 	//開放
 	void Release() override;
+private:
+	Player* pPlayer_;
+	Enemy01* pEnemy01_;
 };

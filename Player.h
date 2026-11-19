@@ -23,5 +23,9 @@ private:
 	PlayerBullet* pBullet_;//弾のオブジェクト
 	XMFLOAT3 shootDirection_;//弾の発射方向
     int HP_;//体力
+    XMFLOAT3 velocity_;//速度
+    float acceleration_;//加速度
+    float maxSpeed_;//最高速度
+    float deceleration_;//減速度
 };
 
