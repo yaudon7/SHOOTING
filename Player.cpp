@@ -35,16 +35,16 @@ void Player::Initialize()
 	hModel_ = Model::Load("Player.fbx");
 	assert(hModel_ >= 0);
 
-	transform_.position_ = { 0.0f,-2.0f,-5.0f };
+	transform_.position_ = { 0.0f,-10.0f,-5.0f };
 	transform_.rotate_ = { 0.0f,-180.0f,0.0f };
 
     Collider* collider = new SphereCollider({ 0.0f,0.0f,0.0f }, 1.0f);
     AddCollider(collider);
 
     HP_ = 5;
-    maxSpeed_ = 8.0f;
-    acceleration_ = 4.0f;
-    deceleration_ = 4.0f;
+    maxSpeed_ = 10.0f;
+    acceleration_ = 2.0f;
+    deceleration_ = 8.0f;
 }
 
 void Player::Update()
@@ -199,17 +199,56 @@ void Player::Update()
     float inputLength = { sqrtf(inputDirection.x * inputDirection.x +
                                 inputDirection.y * inputDirection.y)
     };
-    inputDirection.x /= inputLength;
-    inputDirection.y /= inputLength;
 
-    //速度を計算（加速）
-    velocity_.x = inputDirection.x * acceleration_ * dt;
-    velocity_.y = inputDirection.y * acceleration_ * dt;
+    if (inputLength > 0) {
+        inputDirection.x /= inputLength;
+        inputDirection.y /= inputLength;
 
-    if (velocity_.x > maxSpeed_)
-          velocity_.x = maxSpeed_;
-    if (velocity_.y > maxSpeed_)
-          velocity_.y = maxSpeed_;
+        //速度を計算（加速）
+        velocity_.x += inputDirection.x * acceleration_ * dt;
+        velocity_.y += inputDirection.y * acceleration_ * dt;
+    }
+    else
+    {
+        //キーを離したら減速
+        float speed = sqrtf(
+            velocity_.x * velocity_.x +
+            velocity_.y * velocity_.y
+        );
+
+        if (speed > 0)
+        {
+            float newSpeed = speed - deceleration_ * dt;
+
+            if (newSpeed < 0)
+            {
+                newSpeed = 0.0f;
+            }
+
+            // 速度の方向を維持しながら減速
+            float rate = newSpeed / speed;
+
+            velocity_.x *= rate;
+            velocity_.y *= rate;
+        }
+
+    }
+    
+    // 最高速度を制限
+    float speed = sqrtf(
+        velocity_.x * velocity_.x +
+        velocity_.y * velocity_.y
+    );
+
+    if (speed > maxSpeed_)
+    {
+        velocity_.x = velocity_.x / speed * maxSpeed_;
+        velocity_.y = velocity_.y / speed * maxSpeed_;
+    }
+
+    // 速度に応じて座標を移動
+    transform_.position_.x += velocity_.x * dt;
+    transform_.position_.y += velocity_.y * dt;
 }
 
 void Player::Draw()

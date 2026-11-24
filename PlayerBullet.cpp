@@ -77,7 +77,7 @@ void PlayerBullet::Update()
 	//-----------------------------------
 	//削除処理
 	//-----------------------------------
-	if (transform_.position_.z > 1000.0f)
+	if (transform_.position_.z < -50.0f)
 	{
 		KillMe();
 	}

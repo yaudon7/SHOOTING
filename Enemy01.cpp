@@ -112,7 +112,7 @@ void Enemy01::Update()
 		}
 
 		// Playerとの距離が一定以上離れている場合のみ移動する
-		if (playerPosition.z-transform_.position_.z < -20.0f)
+		if (playerPosition.z-transform_.position_.z < -40.0f)
 		{
 			// 回転角度を計算
 			float angleY = atan2f(direction.x, direction.z) * 180.0f / XM_PI;
