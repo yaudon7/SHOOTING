@@ -21,7 +21,10 @@ Player::Player(GameObject* parent)
     maxSpeed_(0),
     acceleration_(0.0f),
     deceleration_(0.0f),
-    velocity_(0.0f,0.0f,0.0f)
+    velocity_(0.0f, 0.0f, 0.0f),
+    shootCoolTim_(0.0f),
+    roundsLeft(0),
+    reloadTim_(0)
 {
 }
 
@@ -45,6 +48,9 @@ void Player::Initialize()
     maxSpeed_ = 10.0f;
     acceleration_ = 2.0f;
     deceleration_ = 8.0f;
+    shootCoolTim_ = 0.0f;
+    roundsLeft = 30;
+    reloadTim_ = 0.0f;
 }
 
 void Player::Update()
@@ -59,8 +65,21 @@ void Player::Update()
     // 弾を発射
     // ----------------------------------------------------
       // 左クリックしたとき
-    if (Input::IsMouseButtonDown(0))
+    if (Input::IsMouseButton(0) &&
+        shootCoolTim_ <= 0)
     {
+        if (roundsLeft <= 0)
+        {
+            roundsLeft = 30;
+            return;
+        }
+
+        //残弾数減少
+        roundsLeft--;
+
+        //クールタイムセット
+        shootCoolTim_ = 0.2f;
+
         // マウスカーソルの画面座標を取得
         XMFLOAT3 mousePosition = Input::GetMousePosition();
 
@@ -245,10 +264,22 @@ void Player::Update()
         velocity_.x = velocity_.x / speed * maxSpeed_;
         velocity_.y = velocity_.y / speed * maxSpeed_;
     }
-
-    // 速度に応じて座標を移動
+    //-----------------------------------------
+    //位置を更新
+    //-----------------------------------------
     transform_.position_.x += velocity_.x * dt;
     transform_.position_.y += velocity_.y * dt;
+    //-----------------------------------------
+    //クールタイム処理
+    //-----------------------------------------
+    if (shootCoolTim_ > 0)
+    {
+        shootCoolTim_ -= dt;
+    }
+    else
+    {
+        shootCoolTim_ = 0.0f;
+    }
 }
 
 void Player::Draw()

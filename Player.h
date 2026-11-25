@@ -27,5 +27,8 @@ private:
     float acceleration_;//加速度
     float maxSpeed_;//最高速度
     float deceleration_;//減速度
+    float shootCoolTim_;//弾を発射する頻度
+    float reloadTim_;//リロードに必要な時間
+    int roundsLeft;//残弾数
 };
 
