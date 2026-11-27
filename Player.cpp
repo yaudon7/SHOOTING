@@ -68,18 +68,19 @@ void Player::Update()
     if (Input::IsMouseButton(0) &&
         shootCoolTim_ <= 0)
     {
-        if (roundsLeft <= 0)
+        if (roundsLeft <= 0 && reloadTim_ <= 0)
         {
             roundsLeft = 30;
-            return;
         }
-
         //残弾数減少
-        roundsLeft--;
-
+        if (roundsLeft > 0)
+        {
+            roundsLeft--;
+        }
         //クールタイムセット
         shootCoolTim_ = 0.2f;
-
+        if(roundsLeft <= 0 && reloadTim_ <= 0)
+            reloadTim_ = 3.0f;
         // マウスカーソルの画面座標を取得
         XMFLOAT3 mousePosition = Input::GetMousePosition();
 
@@ -156,12 +157,15 @@ void Player::Update()
         shootDirection_.y *= -1.0f;
 
         // 弾を生成
-        PlayerBullet* pBullet = Instantiate<PlayerBullet>(this);
+        if (roundsLeft > 0)
+        {
+            PlayerBullet* pBullet = Instantiate<PlayerBullet>(this);
 
-        // 弾の発射位置と方向を設定
-       // Playerの原点を弾のローカル座標での発射位置にする
-        pBullet->SetPosition({ 0.0f, 0.0f, 0.0f });
-        pBullet->SetDirection(shootDirection_);
+            // 弾の発射位置と方向を設定
+           // Playerの原点を弾のローカル座標での発射位置にする
+            pBullet->SetPosition({ 0.0f, 0.0f, 0.0f });
+            pBullet->SetDirection(shootDirection_);
+        }
     }
     //-------------------------------------------------------------
     //PlayerとEnemyBulletの衝突処理
@@ -276,9 +280,18 @@ void Player::Update()
     {
         shootCoolTim_ -= dt;
     }
-    else
+    else if(shootCoolTim_ <= 0)
     {
         shootCoolTim_ = 0.0f;
+    }
+
+    if (reloadTim_ > 0)
+    {
+        reloadTim_ -= dt;
+    }
+    else if(reloadTim_ <= 0)
+    {
+        reloadTim_ = 0.0f;
     }
 }
 
