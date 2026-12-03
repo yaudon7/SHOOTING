@@ -45,7 +45,7 @@ void Player::Initialize()
     AddCollider(collider);
 
     HP_ = 5;
-    maxSpeed_ = 10.0f;
+    maxSpeed_ = 7.0f;
     acceleration_ = 2.0f;
     deceleration_ = 8.0f;
     shootCoolTim_ = 0.0f;
