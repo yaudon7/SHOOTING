@@ -23,16 +23,16 @@ void TestScene::Initialize()
     pPlayer_ = Instantiate<Player>(this);
 	pEnemy01_ = Instantiate<Enemy01>(this);
 	
-	if (pPlayer_)
-	{
-		Camera::SetPosition({ pPlayer_->GetPosition().x,
-							 pPlayer_->GetPosition().y + CAMERA_HEIGHT,
-							 CAMERA_DEPTH, });
+	//if (pPlayer_)
+	//{
+	//	Camera::SetPosition({ pPlayer_->GetPosition().x,
+	//						 pPlayer_->GetPosition().y + CAMERA_HEIGHT,
+	//						 CAMERA_DEPTH, });
 
-		Camera::SetTarget({ pPlayer_->GetPosition().x,
-							pPlayer_->GetPosition().y+CAMERA_HEIGHT,
-							0, });
-	}
+	//	Camera::SetTarget({ pPlayer_->GetPosition().x,
+	//						pPlayer_->GetPosition().y+CAMERA_HEIGHT,
+	//						0, });
+	//}
 
 	
 }
@@ -40,7 +40,7 @@ void TestScene::Initialize()
 //XV
 void TestScene::Update()
 {
-	if (pPlayer_) {
+	/*if (pPlayer_) {
 		Camera::SetPosition({ pPlayer_->GetPosition().x,
 							 pPlayer_->GetPosition().y+CAMERA_HEIGHT,
 							 CAMERA_DEPTH, });
@@ -48,7 +48,7 @@ void TestScene::Update()
 		Camera::SetTarget({ pPlayer_->GetPosition().x,
 							pPlayer_->GetPosition().y+CAMERA_HEIGHT,
 							0, });
-	}
+	}*/
 }
 
 //•`‰æ

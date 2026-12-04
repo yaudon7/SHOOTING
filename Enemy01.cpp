@@ -8,6 +8,7 @@
 Enemy01::Enemy01(GameObject* parent)
 	:GameObject(parent,"Enemy01"),
 	hModel_(-1),
+	hitModel_(-1),
 	pPlayer_(nullptr),
 	eBullet_(nullptr),
 	speed_(0.0f),
@@ -15,7 +16,8 @@ Enemy01::Enemy01(GameObject* parent)
 	attackTimer_(0.0f),
 	currentState_(EnemyState::APPROACH),
 	health_(0),
-	roundsLeft_(0)
+	roundsLeft_(0),
+	hitTimer_(0.0f)
 {
 }
 
@@ -28,9 +30,13 @@ void Enemy01::Initialize()
 {
 	hModel_ = Model::Load("Enemy.fbx");
 	assert(hModel_ >= 0);
+	hitModel_ = Model::Load("EnemyHit.fbx");
+	assert(hitModel_ >= 0);
+
 	transform_.position_ = { 0.0f,-2.0f,40.0f };
 	speed_ = 5.0f;
 	attackTimer_ = 0.0f;
+	hitTimer_ = 0.0f;
 	health_ = 3;
 	roundsLeft_ = 3;
 }
@@ -58,12 +64,28 @@ void Enemy01::Update()
 	}
 
 	CollisionPlayerBullet();
+
+	if (hitTimer_ > 0.0f)
+	{
+		hitTimer_ -= dt;
+		if (hitTimer_ < 0.0f)
+		{
+			hitTimer_ = 0.0f;
+		}
+	}
 }
 
 void Enemy01::Draw()
 {
-	Model::SetTransform(hModel_, transform_);
-	Model::Draw(hModel_);
+	int drawModel = hModel_;
+
+	if (hitTimer_ > 0.0f)
+	{
+		drawModel = hitModel_;
+	}
+
+	Model::SetTransform(drawModel, transform_);
+	Model::Draw(drawModel);
 }
 
 void Enemy01::Release()
@@ -237,6 +259,7 @@ void Enemy01::CollisionPlayerBullet()
 			{
 				health_--;
 				bullet->KillMe();
+				hitTimer_ = 0.1f; // 被弾時のタイマーをリセット
 				if (health_ <= 0)
 				{
 					ChangeState(EnemyState::DEAD);

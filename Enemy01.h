@@ -43,6 +43,7 @@ public:
 	void CollisionPlayerBullet();
 private:
 	int hModel_;//モデルのハンドル
+	int hitModel_;//被弾したときのモデル
 	Player* pPlayer_;//プレイヤーのオブジェクト
 	EnemyBullet* eBullet_;//敵の弾のオブジェクト
 	EnemyState currentState_;//現在の状態
@@ -51,5 +52,6 @@ private:
 	float attackTimer_;//攻撃タイマー
 	int health_;//体力
 	int roundsLeft_;//残弾数
+	float hitTimer_;//被弾時のタイマー
 };
 

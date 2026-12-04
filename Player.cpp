@@ -38,18 +38,19 @@ void Player::Initialize()
 	hModel_ = Model::Load("Player.fbx");
 	assert(hModel_ >= 0);
 
-	transform_.position_ = { 0.0f,-10.0f,-5.0f };
+	transform_.position_ = { 0.0f,0.0f,-5.0f };
+	transform_.scale_ = { 0.5f,0.5f,0.5f };
 	transform_.rotate_ = { 0.0f,-180.0f,0.0f };
 
     Collider* collider = new SphereCollider({ 0.0f,0.0f,0.0f }, 1.0f);
     AddCollider(collider);
 
     HP_ = 5;
-    maxSpeed_ = 7.0f;
+    maxSpeed_ = 5.0f;
     acceleration_ = 2.0f;
-    deceleration_ = 8.0f;
+    deceleration_ = 2.0f;
     shootCoolTim_ = 0.0f;
-    roundsLeft = 30;
+    roundsLeft = 20;
     reloadTim_ = 0.0f;
 }
 
@@ -163,7 +164,7 @@ void Player::Update()
 
             // 弾の発射位置と方向を設定
            // Playerの原点を弾のローカル座標での発射位置にする
-            pBullet->SetPosition({ 0.0f, 0.0f, 0.0f });
+            pBullet->SetPosition({ 0.0f, 0.5f, 0.0f });
             pBullet->SetDirection(shootDirection_);
         }
     }
