@@ -1,5 +1,6 @@
 #pragma once
 #include "Engine/GameObject.h"
+#include "Engine/Sprite.h"
 
 class Player;
 class Enemy01;
@@ -26,4 +27,6 @@ public:
 private:
 	Player* pPlayer_;
 	Enemy01* pEnemy01_;
+	Sprite explosionSprite_;
+	Transform explosionTr_;
 };

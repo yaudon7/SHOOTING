@@ -4,7 +4,10 @@
 
 //コンストラクタ
 Sprite::Sprite():
-	pTexture_(nullptr)
+	pTexture_(nullptr),
+	pVertexBuffer_(nullptr),
+	pIndexBuffer_(nullptr),
+	pConstantBuffer_(nullptr)
 {
 }
 
@@ -14,6 +17,9 @@ Sprite::~Sprite()
 
 	SAFE_RELEASE(pVertexBuffer_);
 	SAFE_RELEASE(pIndexBuffer_);
+	SAFE_RELEASE(pConstantBuffer_);
+	
+	SAFE_DELETE(pTexture_);
 }
 
 //準備
@@ -124,7 +130,14 @@ void Sprite::Draw(Transform& transform, RECT rect, float alpha)
 
 
 	//表示するサイズに合わせる
-	XMMATRIX cut = XMMatrixScaling((float)rect.right, (float)rect.bottom ,1);
+	float rectWidth = (float)(rect.right - rect.left);
+	float rectHeight = (float)(rect.bottom - rect.top);
+
+	XMMATRIX cut = XMMatrixScaling(
+		rectWidth,
+		rectHeight,
+		1.0f
+	);
 
 	//画面に合わせる
 	XMMATRIX view = XMMatrixScaling(1.0f / Direct3D::screenWidth_, 1.0f / Direct3D::screenHeight_, 1.0f);
@@ -136,8 +149,13 @@ void Sprite::Draw(Transform& transform, RECT rect, float alpha)
 	// テクスチャ座標変換行列を渡す
 	XMMATRIX mTexTrans = XMMatrixTranslation((float)rect.left / (float)pTexture_->GetSize().x,
 		(float)rect.top / (float)pTexture_->GetSize().y, 0.0f);
-	XMMATRIX mTexScale = XMMatrixScaling((float)rect.right / (float)pTexture_->GetSize().x,
-		(float)rect.bottom / (float)pTexture_->GetSize().y, 1.0f);
+
+	XMMATRIX mTexScale = XMMatrixScaling(
+		rectWidth / pTexture_->GetSize().x,
+		rectHeight / pTexture_->GetSize().y,
+		1.0f
+	);
+
 	XMMATRIX mTexel = mTexScale * mTexTrans;
 	cb.uvTrans = XMMatrixTranspose(mTexel);
 	
