@@ -13,8 +13,7 @@ Explosion::Explosion(GameObject* parent)
 
 void Explosion::Initialize()
 {
-	HRESULT hr = sprite_.Load(R"(D:\GE2A15\Program\SHOOTING\SHOOTING\Assets\
-                                 Pixel Art VFX - Fire Explosions - FREE Version\VFX3\sprite-sheet.png)");
+	HRESULT hr = sprite_.Load(R"(D:\GE2A15\Program\SHOOTING\SHOOTING\Assets\Pixel Art VFX - Fire Explosions - FREE Version\VFX3\sprite-sheet.png)");
 
 	assert(SUCCEEDED(hr));
 
@@ -78,7 +77,19 @@ void Explosion::Draw()
 		return;
 	}
 
+	// スクリーン座標をNDC座標に変換
+	float x = screenPosition.x /
+		Direct3D::screenWidth_ * 2.0f - 1.0f;
 
+	float y = 1.0f -
+		screenPosition.y /
+		Direct3D::screenHeight_ * 2.0f;
+
+	// Spriteの表示位置を設定
+	transform_.position_ = { x, y, 0.0f };
+
+	// Transformの行列を更新
+	transform_.Calclation();
 
 	RECT rect = {
 		currentFrame_ * FRAME_SIZE,

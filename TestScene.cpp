@@ -51,10 +51,6 @@ void TestScene::Update()
 							pPlayer_->GetPosition().y+CAMERA_HEIGHT,
 							0, });
 	}*/
-	animationTimer_++;
-	if (animationTimer_ > 7) animationTimer_ = 0;
-	currentFrame_ = animationTimer_;
-	
 }
 
 //•`‰æ
