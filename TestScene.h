@@ -1,6 +1,6 @@
 #pragma once
 #include "Engine/GameObject.h"
-#include "Engine/Sprite.h"
+#include "Engine\\Text.h"
 
 class Player;
 class Enemy01;
@@ -27,7 +27,6 @@ public:
 private:
 	Player* pPlayer_;
 	Enemy01* pEnemy01_;
-	Sprite explosionSprite_;
-	Transform explosionTr_;
+	Text* pText_;//テキストクラス
 	
 };

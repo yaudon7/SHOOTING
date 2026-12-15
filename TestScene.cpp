@@ -16,7 +16,8 @@ namespace
 TestScene::TestScene(GameObject * parent)
 	: GameObject(parent, "TestScene"),
 	  pPlayer_(nullptr),
-	  pEnemy01_(nullptr)
+	  pEnemy01_(nullptr),
+	  pText_(nullptr)
 {
 }
 
@@ -26,6 +27,10 @@ void TestScene::Initialize()
 {
     pPlayer_ = Instantiate<Player>(this);
 	pEnemy01_ = Instantiate<Enemy01>(this);
+
+	pText_ = new Text;
+
+	pText_->Initialize();
 	
 	//if (pPlayer_)
 	//{
@@ -56,11 +61,12 @@ void TestScene::Update()
 //•`‰æ
 void TestScene::Draw()
 {
-
-	
+	if(pPlayer_ != nullptr)
+	   pText_->Draw
 }
 
 //ŠJ•ú
 void TestScene::Release()
 {
+	pText_->Release();
 }

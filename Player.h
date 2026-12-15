@@ -18,6 +18,8 @@ public:
     void Draw() override;
 
     void Release() override;
+
+    int GetRoundsLeft()const { return roundsLeft; }
 private:
 	int hModel_;//モデルのハンドル
 	PlayerBullet* pBullet_;//弾のオブジェクト
@@ -30,5 +32,6 @@ private:
     float shootCoolTim_;//弾を発射する頻度
     float reloadTim_;//リロードに必要な時間
     int roundsLeft;//残弾数
+    
 };
 
