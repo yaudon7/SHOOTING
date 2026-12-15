@@ -4,6 +4,7 @@
 #include "Engine/Input.h"
 #include "Engine/Camera.h"
 #include "Engine/Direct3D.h"
+#include "Dxlib.h"
 #include <DirectXMath.h>
 #include <cmath>
 

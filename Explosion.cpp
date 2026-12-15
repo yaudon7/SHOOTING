@@ -49,11 +49,12 @@ void Explosion::Update()
 
 void Explosion::Draw()
 {
+	
 	// ワールド変換行列
 	XMMATRIX world = XMMatrixIdentity();
 
 	// 画面座標を3D空間に変換
-	XMVECTOR screenPoint = XMVector3Unproject(
+	XMVECTOR screenPoint = XMVector3Project(
 		XMLoadFloat3(&worldPos_),
 		0.0f,
 		0.0f,
@@ -69,6 +70,21 @@ void Explosion::Draw()
 	//XMVECTORからXMFLOAT3に変換
 	XMFLOAT3 screenPosition;
 	XMStoreFloat3(&screenPosition, screenPoint);
+
+	/*char message[256];
+
+	sprintf_s(message,
+		"World: X=%.2f Y=%.2f Z=%.2f\n"
+		"Screen: X=%.2f Y=%.2f Z=%.4f\n",
+		worldPos_.x,
+		worldPos_.y,
+		worldPos_.z,
+		screenPosition.x,
+		screenPosition.y,
+		screenPosition.z
+	);
+
+	OutputDebugStringA(message);*/
 
 	//画面外なら表示しない
 	if (screenPosition.z < 0 ||
