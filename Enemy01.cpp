@@ -3,6 +3,7 @@
 #include <Windows.h>
 #include <list>
 #include "Player.h"
+#include "Explosion.h"
 #include "EnemyBullet.h"
 
 Enemy01::Enemy01(GameObject* parent)
@@ -222,6 +223,13 @@ void Enemy01::UpdateRetreat(float dt)
 
 void Enemy01::UpdateDead()
 {
+	// 親であるTestSceneの子として爆発を生成
+	Explosion* explosion = Instantiate<Explosion>(GetParent());
+
+	// 敵がいた位置を爆発に渡す
+	explosion->SetWorldPosition(GetWorldPosition());
+
+	// 敵を削除対象にする
 	KillMe();
 }
 

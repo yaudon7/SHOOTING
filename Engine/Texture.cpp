@@ -23,21 +23,77 @@ HRESULT Texture::Load(std::string fileName)
 
 	// テクスチャを読み込む
 	CoInitialize(NULL);
-	IWICImagingFactory *pFactory = NULL;
-	IWICBitmapDecoder *pDecoder = NULL;
+
+	IWICImagingFactory* pFactory = NULL;
+	IWICBitmapDecoder* pDecoder = NULL;
 	IWICBitmapFrameDecode* pFrame = NULL;
 	IWICFormatConverter* pFormatConverter = NULL;
-	CoCreateInstance(CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER, IID_IWICImagingFactory, reinterpret_cast<void **>(&pFactory));
 
+	// WICファクトリーを作成
+	HRESULT hr = CoCreateInstance(
+		CLSID_WICImagingFactory,
+		NULL,
+		CLSCTX_INPROC_SERVER,
+		IID_IWICImagingFactory,
+		reinterpret_cast<void**>(&pFactory)
+	);
 
-
-
-	HRESULT hr = pFactory->CreateDecoderFromFilename(wtext, NULL, GENERIC_READ, WICDecodeMetadataCacheOnDemand, &pDecoder);
-	if(FAILED(hr))
+	// ファクトリー作成に成功したか確認
+	if (FAILED(hr))
 	{
 		char message[256];
-		wsprintf(message, "「%s」が見つかりまん", fileName.c_str());
-		MessageBox(0, message, "画像ファイルの読み込みに失敗", MB_OK);
+
+		sprintf_s(message,
+			"WIC Factory Failed: 0x%08X",
+			(unsigned int)hr);
+
+		MessageBoxA(NULL, message, "エラー", MB_OK);
+
+		return hr;
+	}
+
+	// ファイルが存在するか確認
+	DWORD attributes = GetFileAttributesW(wtext);
+
+	if (attributes == INVALID_FILE_ATTRIBUTES)
+	{
+		DWORD error = GetLastError();
+
+		char message[256];
+
+		sprintf_s(message,
+			"File Error: %lu",
+			error);
+
+		MessageBoxA(NULL, message, "ファイル確認エラー", MB_OK);
+
+		pFactory->Release();
+
+		return HRESULT_FROM_WIN32(error);
+	}
+
+	// PNGを読み込む
+	hr = pFactory->CreateDecoderFromFilename(
+		wtext,
+		NULL,
+		GENERIC_READ,
+		WICDecodeMetadataCacheOnDemand,
+		&pDecoder
+	);
+
+	// PNG読み込みに成功したか確認
+	if (FAILED(hr))
+	{
+		char message[256];
+
+		sprintf_s(message,
+			"Decoder Failed: 0x%08X",
+			(unsigned int)hr);
+
+		MessageBoxA(NULL, message, "画像読み込みエラー", MB_OK);
+
+		pFactory->Release();
+
 		return hr;
 	}
 	pDecoder->GetFrame(0, &pFrame);

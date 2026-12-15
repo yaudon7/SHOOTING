@@ -29,4 +29,5 @@ private:
 	Enemy01* pEnemy01_;
 	Sprite explosionSprite_;
 	Transform explosionTr_;
+	
 };
