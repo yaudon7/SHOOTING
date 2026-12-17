@@ -2,9 +2,7 @@
 #include "Engine/Model.h"
 #include <Windows.h>
 #include <list>
-#include "Player.h"
-#include "Explosion.h"
-#include "EnemyBullet.h"
+
 
 Enemy01::Enemy01(GameObject* parent)
 	:GameObject(parent,"Enemy01"),
@@ -29,7 +27,7 @@ Enemy01::~Enemy01()
 
 void Enemy01::Initialize()
 {
-	hModel_ = Model::Load("Enemy.fbx");
+	hModel_ = Model::Load("Enemy01.fbx");
 	assert(hModel_ >= 0);
 	hitModel_ = Model::Load("EnemyHit.fbx");
 	assert(hitModel_ >= 0);

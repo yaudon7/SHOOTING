@@ -1,8 +1,8 @@
 #pragma once
 #include "Engine/GameObject.h"
 #include "EnemyBullet.h"
-
-class Player;
+#include "Player.h"
+#include "Explosion.h"
 
 
 class Enemy01 :

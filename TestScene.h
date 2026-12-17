@@ -4,6 +4,7 @@
 
 class Player;
 class Enemy01;
+class Enemy02;
 
 //テストシーンを管理するクラス
 class TestScene : public GameObject
@@ -27,6 +28,7 @@ public:
 private:
 	Player* pPlayer_;
 	Enemy01* pEnemy01_;
+	Enemy02* pEnemy02_;
 	Text* pText_;//テキストクラス
 	
 };

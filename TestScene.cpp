@@ -1,6 +1,7 @@
 #include "TestScene.h"
 #include "Player.h"
 #include "Enemy01.h"
+#include "Enemy02.h"
 #include "Engine/Camera.h"
 #include "Engine/Direct3D.h"
 
@@ -17,7 +18,8 @@ TestScene::TestScene(GameObject * parent)
 	: GameObject(parent, "TestScene"),
 	  pPlayer_(nullptr),
 	  pEnemy01_(nullptr),
-	  pText_(nullptr)
+	  pText_(nullptr),
+	pEnemy02_(nullptr)
 {
 }
 
@@ -26,7 +28,8 @@ TestScene::TestScene(GameObject * parent)
 void TestScene::Initialize()
 {
     pPlayer_ = Instantiate<Player>(this);
-	pEnemy01_ = Instantiate<Enemy01>(this);
+	//pEnemy01_ = Instantiate<Enemy01>(this);
+	pEnemy02_ = Instantiate<Enemy02>(this);
 
 	pText_ = new Text;
 
@@ -61,8 +64,8 @@ void TestScene::Update()
 //•`‰æ
 void TestScene::Draw()
 {
-	if(pPlayer_ != nullptr)
-	   pText_->Draw
+	/*if(pPlayer_ != nullptr)
+	   pText_->Draw():*/
 }
 
 //ŠJ•ú
