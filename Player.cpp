@@ -155,17 +155,13 @@ void Player::Update()
 
         XMStoreFloat3(&shootDirection_, direction);
 
-        // 上下方向だけ反転
-        shootDirection_.y *= -1.0f;
-
         // 弾を生成
         if (roundsLeft > 0)
         {
-            PlayerBullet* pBullet = Instantiate<PlayerBullet>(this);
+            PlayerBullet* pBullet = Instantiate<PlayerBullet>(GetParent());
 
             // 弾の発射位置と方向を設定
-           // Playerの原点を弾のローカル座標での発射位置にする
-            pBullet->SetPosition({ 0.0f, 0.5f, 0.0f });
+            pBullet->SetPosition(GetWorldPosition());
             pBullet->SetDirection(shootDirection_);
         }
     }
@@ -181,23 +177,13 @@ void Player::Update()
         if (obj == nullptr || obj->IsDead())
             continue;
 
-        if (obj->GetObjectName() != "Enemy01")
+        if (obj->GetObjectName() != "EnemyBullet")
             continue;
 
-        std::list<GameObject*>* enemyChildren = obj->GetChildList();
-
-        for (auto eBulletIt = enemyChildren->begin(); eBulletIt != enemyChildren->end(); eBulletIt++)
+        if (IsHitDistance(obj, 1.0f))
         {
-            GameObject* eBullet = *eBulletIt;
-
-            if (eBullet->GetObjectName() != "EnemyBullet")
-                continue;
-
-            if (IsHitDistance(eBullet, 1.0f))
-            {
-                HP_--;
-                eBullet->KillMe();
-            }
+            HP_--;
+            obj->KillMe();
         }
     }
     //---------------------------------------------------

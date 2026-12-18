@@ -8,18 +8,13 @@ class Player :
 {
 public:
     Player(GameObject* parent);
-
     ~Player();
-
     void Initialize() override;
-
     void Update() override;
-
     void Draw() override;
-
     void Release() override;
-
     int GetRoundsLeft()const { return roundsLeft; }
+    void  SetSpawnPosition(const XMFLOAT3& position) { transform_.position_ = position; }
 private:
 	int hModel_;//モデルのハンドル
 	PlayerBullet* pBullet_;//弾のオブジェクト

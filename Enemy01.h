@@ -45,7 +45,6 @@ private:
 	int hModel_;//モデルのハンドル
 	int hitModel_;//被弾したときのモデル
 	Player* pPlayer_;//プレイヤーのオブジェクト
-	EnemyBullet* eBullet_;//敵の弾のオブジェクト
 	EnemyState currentState_;//現在の状態
 	float speed_;//移動速度
 	bool isShooting_;//弾を撃つかどうかのフラグ

@@ -5,11 +5,10 @@
 
 
 Enemy01::Enemy01(GameObject* parent)
-	:GameObject(parent,"Enemy01"),
+	:GameObject(parent, "Enemy01"),
 	hModel_(-1),
 	hitModel_(-1),
 	pPlayer_(nullptr),
-	eBullet_(nullptr),
 	speed_(0.0f),
 	isShooting_(false),
 	attackTimer_(0.0f),
@@ -121,12 +120,13 @@ void Enemy01::UpdateApproach(float dt)
 	if (pPlayer_ != nullptr)
 	{
 		XMFLOAT3 playerPosition = pPlayer_->GetWorldPosition();
+		XMFLOAT3 enemyPosition = GetWorldPosition();
 
 		// Playerの方向を向く
 		XMFLOAT3 direction = {
-			playerPosition.x - transform_.position_.x,
-			playerPosition.y - transform_.position_.y,
-			playerPosition.z - transform_.position_.z
+			playerPosition.x - enemyPosition.x,
+			playerPosition.y - enemyPosition.y,
+			playerPosition.z - enemyPosition.z
 		};
 
 		// 正規化
@@ -185,7 +185,8 @@ void Enemy01::UpdateAttack(float dt)
 		if (isShooting_)
 		{
 			//弾を撃つ
-			EnemyBullet* eBullet = Instantiate<EnemyBullet>(this);
+			EnemyBullet* eBullet = Instantiate<EnemyBullet>(GetParent());
+			eBullet->SetSpawnPosition(GetWorldPosition());
 			eBullet->SetDirection(direction);
 			roundsLeft_--;
 			isShooting_ = false;
@@ -193,16 +194,16 @@ void Enemy01::UpdateAttack(float dt)
 	}
 
 	// 攻撃タイマーを更新
-	attackTimer_ += 1.0f / 60.0f;
+	attackTimer_ += dt;
 
-	if (attackTimer_ >= 0.2f && roundsLeft_ != 0)
+	if (attackTimer_ >= 0.5f && roundsLeft_ != 0)
 	{
 		isShooting_ = true;
 		attackTimer_ = 0.0f;
 	}
 
 	// 残弾数が0になったら退避状態に移行
-	if(roundsLeft_ <= 0)
+	if (roundsLeft_ <= 0)
 	{
 		ChangeState(EnemyState::RETREAT);
 	}
@@ -222,10 +223,10 @@ void Enemy01::UpdateRetreat(float dt)
 void Enemy01::UpdateDead()
 {
 	// 親であるTestSceneの子として爆発を生成
-	Explosion* explosion = Instantiate<Explosion>(GetParent());
+	//Explosion* explosion = Instantiate<Explosion>(GetParent());
 
 	// 敵がいた位置を爆発に渡す
-	explosion->SetWorldPosition(GetWorldPosition());
+	//explosion->SetWorldPosition(GetWorldPosition());
 
 	// 敵を削除対象にする
 	KillMe();
@@ -243,35 +244,21 @@ void Enemy01::CollisionPlayerBullet()
 		if (obj == nullptr || obj->IsDead())
 			continue;
 
-		// Player以外は無視
-		if (obj->GetObjectName() != "Player")
+		// PlayerBullet以外は無視
+		if (obj->GetObjectName() != "PlayerBullet")
 			continue;
 
-		// Playerの子（弾）を取得
-		std::list<GameObject*>* playerChildren = obj->GetChildList();
-
-		for (auto bulletIt = playerChildren->begin();
-			bulletIt != playerChildren->end(); ++bulletIt)
+		if (IsHitDistance(obj, 1.5f))
 		{
-			GameObject* bullet = *bulletIt;
-
-			if (bullet == nullptr || bullet->IsDead())
-				continue;
-
-			if (bullet->GetObjectName() != "PlayerBullet")
-				continue;
-
-			if (IsHitDistance(bullet, 1.5f))
+			health_--;
+			obj->KillMe();
+			hitTimer_ = 0.1f; // 被弾時のタイマーをリセット
+			if (health_ <= 0)
 			{
-				health_--;
-				bullet->KillMe();
-				hitTimer_ = 0.1f; // 被弾時のタイマーをリセット
-				if (health_ <= 0)
-				{
-					ChangeState(EnemyState::DEAD);
-				}
-				return;
+				ChangeState(EnemyState::DEAD);
 			}
+			return;
 		}
 	}
 }
+

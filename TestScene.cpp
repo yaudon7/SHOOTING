@@ -1,7 +1,6 @@
 #include "TestScene.h"
 #include "Player.h"
-#include "Enemy01.h"
-#include "Enemy02.h"
+#include "EnemySpawner.h"
 #include "Engine/Camera.h"
 #include "Engine/Direct3D.h"
 
@@ -17,9 +16,8 @@ namespace
 TestScene::TestScene(GameObject * parent)
 	: GameObject(parent, "TestScene"),
 	  pPlayer_(nullptr),
-	  pEnemy01_(nullptr),
-	  pText_(nullptr),
-	pEnemy02_(nullptr)
+	  pEnemySpawner_(nullptr),
+	  pText_(nullptr)
 {
 }
 
@@ -28,8 +26,7 @@ TestScene::TestScene(GameObject * parent)
 void TestScene::Initialize()
 {
     pPlayer_ = Instantiate<Player>(this);
-	//pEnemy01_ = Instantiate<Enemy01>(this);
-	pEnemy02_ = Instantiate<Enemy02>(this);
+	pEnemySpawner_ = Instantiate<EnemySpawner>(this);
 
 	pText_ = new Text;
 

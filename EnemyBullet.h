@@ -18,7 +18,7 @@ public:
 
     void SetDirection(XMFLOAT3 direction) { shootDirection_ = direction; }
 
-    void SetPosition(XMFLOAT3 position) { transform_.position_ = position; }
+	void SetSpawnPosition( const XMFLOAT3& position) { transform_.position_ = position; }
 private:
     int hModel_;
 	XMFLOAT3 shootDirection_;//弾の発射方向

@@ -31,7 +31,6 @@ private:
 	int hModel_;//モデルのハンドル
 	int hitModel_;//被弾したときのモデル
 	Player* pPlayer_;//プレイヤーのオブジェクト
-	EnemyBullet* eBullet_;//敵の弾のオブジェクト
 	EnemyState currentState_;//現在の状態
 	float speed_;//移動速度
 	bool isShooting_;//弾を撃つかどうかのフラグ
@@ -39,4 +38,6 @@ private:
 	int health_;//体力
 	int roundsLeft_;//残弾数
 	float hitTimer_;//被弾時のタイマー
+	float moveTimer_;//移動タイマー
+	int moveDirection_;//移動方向（1:右、-1:左）
 };

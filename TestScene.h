@@ -3,8 +3,7 @@
 #include "Engine\\Text.h"
 
 class Player;
-class Enemy01;
-class Enemy02;
+class EnemySpawner;
 
 //テストシーンを管理するクラス
 class TestScene : public GameObject
@@ -27,8 +26,7 @@ public:
 	void Release() override;
 private:
 	Player* pPlayer_;
-	Enemy01* pEnemy01_;
-	Enemy02* pEnemy02_;
+	EnemySpawner* pEnemySpawner_;
 	Text* pText_;//テキストクラス
 	
 };
