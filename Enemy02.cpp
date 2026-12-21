@@ -30,7 +30,7 @@ void Enemy02::Initialize()
 	hitModel_ = Model::Load("EnemyHit.fbx");
 	assert(hitModel_ >= 0);
 
-	transform_.scale_ = { 0.5f, 0.5f, 0.5f };
+	transform_.scale_ = { 0.7f, 0.7f, 0.7f };
 
 	speed_ = 3.0f;
 	health_ = 3;
@@ -181,10 +181,10 @@ void Enemy02::UpdateAttack(float dt)
 void Enemy02::UpdateDead()
 {
 	// 親であるTestSceneの子として爆発を生成
-	//Explosion* explosion = Instantiate<Explosion>(GetParent());
+	Explosion* explosion = Instantiate<Explosion>(GetParent());
 
 	// 敵がいた位置を爆発に渡す
-	//explosion->SetWorldPosition(GetWorldPosition());
+	explosion->SetWorldPosition(GetWorldPosition());
 
 	// 敵を削除対象にする
 	KillMe();

@@ -27,6 +27,7 @@ public:
 	void UpdateDead();
 	void ChangeState(EnemyState nextState) { currentState_ = nextState; }
 	void CollisionPlayerBullet();
+	void SetSpawnPosition(const XMFLOAT3& position) { transform_.position_ = position; }
 private:
 	int hModel_;//モデルのハンドル
 	int hitModel_;//被弾したときのモデル

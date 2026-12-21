@@ -13,9 +13,9 @@ Explosion::Explosion(GameObject* parent)
 
 void Explosion::Initialize()
 {
-	//HRESULT hr = sprite_.Load(R"(D:\GE2A15\Program\SHOOTING\SHOOTING\Assets\Pixel Art VFX - Fire Explosions - FREE Version\VFX3\sprite-sheet.png)");
+	HRESULT hr = sprite_.Load(R"(D:\Ge2A15\PG\SHOOTING\SHOOTING\Assets\Pixel Art VFX - Fire Explosions - FREE Version\VFX1\sprite-sheet.png)");
 
-	//assert(SUCCEEDED(hr));
+	assert(SUCCEEDED(hr));
 
 	transform_.scale_ = {
 		1.0f,

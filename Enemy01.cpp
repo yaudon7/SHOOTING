@@ -31,7 +31,6 @@ void Enemy01::Initialize()
 	hitModel_ = Model::Load("EnemyHit.fbx");
 	assert(hitModel_ >= 0);
 
-	transform_.position_ = { 0.0f,-2.0f,40.0f };
 	speed_ = 5.0f;
 	attackTimer_ = 0.0f;
 	hitTimer_ = 0.0f;
@@ -140,7 +139,7 @@ void Enemy01::UpdateApproach(float dt)
 		}
 
 		// Playerとの距離が一定以上離れている場合のみ移動する
-		if (playerPosition.z - transform_.position_.z < -40.0f)
+		if (playerPosition.z - transform_.position_.z < -30.0f)
 		{
 			// 回転角度を計算
 			float angleY = atan2f(direction.x, direction.z) * 180.0f / XM_PI;
@@ -223,10 +222,10 @@ void Enemy01::UpdateRetreat(float dt)
 void Enemy01::UpdateDead()
 {
 	// 親であるTestSceneの子として爆発を生成
-	//Explosion* explosion = Instantiate<Explosion>(GetParent());
+	Explosion* explosion = Instantiate<Explosion>(GetParent());
 
 	// 敵がいた位置を爆発に渡す
-	//explosion->SetWorldPosition(GetWorldPosition());
+    explosion->SetWorldPosition(GetWorldPosition());
 
 	// 敵を削除対象にする
 	KillMe();

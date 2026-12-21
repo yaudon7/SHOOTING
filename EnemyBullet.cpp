@@ -22,9 +22,9 @@ void EnemyBullet::Initialize()
 
 	speed_ = 0.2f;
 
-	transform_.scale_ = { 0.7f,0.7f,0.7f };
+	transform_.scale_ = { 0.4f,0.4f,0.4f };
 
-	Collider* collider = new SphereCollider({ 0.0f,0.0f,0.0f }, 0.5f);
+	Collider* collider = new SphereCollider({ 0.0f,0.0f,0.0f }, 0.4f);
 	AddCollider(collider);
 }
 

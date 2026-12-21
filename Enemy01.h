@@ -19,28 +19,18 @@ public:
 
 
     Enemy01(GameObject* parent);
-
     ~Enemy01();
-
     void Initialize() override;
-
     void Update() override;
-
     void Draw() override;
-
     void Release() override;
-
 	void UpdateApproach(float dt);
-
 	void UpdateAttack(float dt);
-
 	void UpdateRetreat(float dt);
-
 	void UpdateDead();
-
 	void ChangeState(EnemyState nextState) { currentState_ = nextState; }
-
 	void CollisionPlayerBullet();
+	void SetSpawnPosition(const XMFLOAT3& position) { transform_.position_ = position; }
 private:
 	int hModel_;//モデルのハンドル
 	int hitModel_;//被弾したときのモデル

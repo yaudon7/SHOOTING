@@ -71,18 +71,30 @@ void EnemySpawner::SpawnWave()
 	switch (currentWave_)
 	{
 	case 1:
-		Instantiate<Enemy01>(GetParent());
+	{
+		Enemy01* enemy01 = Instantiate<Enemy01>(GetParent());
+		enemy01->SetSpawnPosition({ 0.0f,0.0f,20.0f });
 		break;
+	}
 	case 2:
-		Instantiate<Enemy02>(GetParent());
+	{
+		Enemy02* enemy02 = Instantiate<Enemy02>(GetParent());
+		enemy02->SetSpawnPosition({ 2.0f,2.0f,10.0f });
 		break;
+	}
 	case 3:
+	{
 		Instantiate<Enemy01>(GetParent());
 		Instantiate<Enemy02>(GetParent());
 		break;
+	}
 	case 4:
+	{
 		Instantiate<Enemy02>(GetParent());
 		Instantiate<Enemy02>(GetParent());
+		break;
+	}
+	default:
 		break;
 	}
 
