@@ -14,7 +14,9 @@ public:
     void Draw() override;
     void Release() override;
     int GetRoundsLeft()const { return roundsLeft; }
+    int GetHP() const { return HP_; }
     void  SetSpawnPosition(const XMFLOAT3& position) { transform_.position_ = position; }
+    bool IsHit() { return isHit_; }
 private:
 	int hModel_;//モデルのハンドル
 	PlayerBullet* pBullet_;//弾のオブジェクト
@@ -27,6 +29,8 @@ private:
     float shootCoolTim_;//弾を発射する頻度
     float reloadTim_;//リロードに必要な時間
     int roundsLeft;//残弾数
+    float damageIntarval_;//無敵時間
+    bool isHit_;//敵の攻撃が当たったか
     
 };
 

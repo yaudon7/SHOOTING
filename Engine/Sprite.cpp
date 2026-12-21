@@ -136,7 +136,7 @@ void Sprite::Draw(Transform& transform, RECT rect, float alpha)
 	XMMATRIX cut = XMMatrixScaling(
 		rectWidth,
 		rectHeight,
-		1.0f
+		1
 	);
 
 	//‰æ–Ê‚É‡‚í‚¹‚é
@@ -153,7 +153,7 @@ void Sprite::Draw(Transform& transform, RECT rect, float alpha)
 	XMMATRIX mTexScale = XMMatrixScaling(
 		rectWidth / pTexture_->GetSize().x,
 		rectHeight / pTexture_->GetSize().y,
-		1.0f
+		1
 	);
 
 	XMMATRIX mTexel = mTexScale * mTexTrans;

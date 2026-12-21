@@ -31,10 +31,8 @@ void Enemy01::Initialize()
 	hitModel_ = Model::Load("EnemyHit.fbx");
 	assert(hitModel_ >= 0);
 
-	speed_ = 5.0f;
-	attackTimer_ = 0.0f;
-	hitTimer_ = 0.0f;
-	health_ = 3;
+	speed_ = 10.0f;
+	health_ = 5;
 	roundsLeft_ = 3;
 }
 
@@ -42,6 +40,7 @@ void Enemy01::Update()
 {
 	float dt = 1.0f / 60.0f;
 
+	//状態ごとの更新
 	switch (currentState_)
 	{
 	case EnemyState::APPROACH:
@@ -62,6 +61,7 @@ void Enemy01::Update()
 
 	CollisionPlayerBullet();
 
+	//タイマー更新
 	if (hitTimer_ > 0.0f)
 	{
 		hitTimer_ -= dt;
@@ -97,65 +97,55 @@ void Enemy01::Release()
 void Enemy01::UpdateApproach(float dt)
 {
 	// Playerの位置を取得
-	if (pPlayer_ == nullptr)
+	// 親（TestScene）の子を取得
+	std::list<GameObject*>* children = GetParent()->GetChildList();
+	for (auto it = children->begin(); it != children->end(); ++it)
 	{
-		// 親（TestScene）の子を取得
-		std::list<GameObject*>* children = GetParent()->GetChildList();
-		for (auto it = children->begin(); it != children->end(); ++it)
-		{
-			GameObject* obj = *it;
-			if (obj == nullptr || obj->IsDead())
-				continue;
-			// Player以外は無視
-			if (obj->GetObjectName() != "Player")
-				continue;
-			pPlayer_ = static_cast<Player*>(obj);
-			break;
-		}
+		GameObject* obj = *it;
+		if (obj == nullptr || obj->IsDead())
+			continue;
+		// Player以外は無視
+		if (obj->GetObjectName() != "Player")
+			continue;
+		pPlayer_ = static_cast<Player*>(obj);
+		break;
 	}
-	//------------------------------------------------------
+
 	//移動処理
-	//------------------------------------------------------
-	if (pPlayer_ != nullptr)
+	XMFLOAT3 playerPosition = pPlayer_->GetWorldPosition();
+	XMFLOAT3 enemyPosition = GetWorldPosition();
+	// Playerの方向を向く
+	XMFLOAT3 direction = {
+		playerPosition.x - enemyPosition.x,
+		playerPosition.y - enemyPosition.y,
+		playerPosition.z - enemyPosition.z
+	};
+	// 正規化
+	XMVECTOR dirVector = XMLoadFloat3(&direction);
+	//距離が0より大きい場合のみ正規化する
+	float length = XMVectorGetX(XMVector3Length(dirVector));
+	if (length > 0.01f)
 	{
-		XMFLOAT3 playerPosition = pPlayer_->GetWorldPosition();
-		XMFLOAT3 enemyPosition = GetWorldPosition();
+		dirVector = XMVector3Normalize(dirVector);
+		XMStoreFloat3(&direction, dirVector);
+	}
+	// Playerとの距離が一定以上離れている場合のみ移動する
+	if (playerPosition.z - transform_.position_.z < -30.0f)
+	{
+		// 回転角度を計算
+		float angleY = atan2f(direction.x, direction.z) * 180.0f / XM_PI;
+		transform_.rotate_.y = angleY;
 
-		// Playerの方向を向く
-		XMFLOAT3 direction = {
-			playerPosition.x - enemyPosition.x,
-			playerPosition.y - enemyPosition.y,
-			playerPosition.z - enemyPosition.z
-		};
-
-		// 正規化
-		XMVECTOR dirVector = XMLoadFloat3(&direction);
-		//距離が0より大きい場合のみ正規化する
-		float length = XMVectorGetX(XMVector3Length(dirVector));
-		if (length > 0.01f)
-		{
-			dirVector = XMVector3Normalize(dirVector);
-			XMStoreFloat3(&direction, dirVector);
-		}
-
-		// Playerとの距離が一定以上離れている場合のみ移動する
-		if (playerPosition.z - transform_.position_.z < -30.0f)
-		{
-			// 回転角度を計算
-			float angleY = atan2f(direction.x, direction.z) * 180.0f / XM_PI;
-			transform_.rotate_.y = angleY;
-
-			//Playerの方向に移動
-			transform_.position_.x += speed_ * direction.x * dt;
-			transform_.position_.y += speed_ * direction.y * dt;
-			transform_.position_.z += speed_ * direction.z * dt;
-		}
-		else
-		{
-			//Playerとの距離が最大限近づいたら攻撃開始
-			roundsLeft_ = 3; // 攻撃前に残弾数をリセット
-			ChangeState(EnemyState::ATTACK);
-		}
+		//Playerの方向に移動
+		transform_.position_.x += speed_ * direction.x * dt;
+		transform_.position_.y += speed_ * direction.y * dt;
+		transform_.position_.z += speed_ * direction.z * dt;
+	}
+	else
+	{
+		//Playerとの距離が最大限近づいたら攻撃開始
+		roundsLeft_ = 3; // 攻撃前に残弾数をリセット
+		ChangeState(EnemyState::ATTACK);
 	}
 }
 
@@ -225,7 +215,7 @@ void Enemy01::UpdateDead()
 	Explosion* explosion = Instantiate<Explosion>(GetParent());
 
 	// 敵がいた位置を爆発に渡す
-    explosion->SetWorldPosition(GetWorldPosition());
+	explosion->SetWorldPosition(GetWorldPosition());
 
 	// 敵を削除対象にする
 	KillMe();
@@ -251,7 +241,7 @@ void Enemy01::CollisionPlayerBullet()
 		{
 			health_--;
 			obj->KillMe();
-			hitTimer_ = 0.1f; // 被弾時のタイマーをリセット
+			hitTimer_ = 0.1f; // 被弾時のタイマーをセット
 			if (health_ <= 0)
 			{
 				ChangeState(EnemyState::DEAD);

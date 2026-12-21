@@ -16,6 +16,6 @@ private:
 	int hModel_;//モデルのハンドル
 	float speed_;//弾の速さ
 	XMFLOAT3 shootDirection_;//弾の発射方向
-	void CollisionEnemyBullet();
+	void CollisionEnemyBullet();//敵の弾との当たり判定
 };
 

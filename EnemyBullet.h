@@ -5,19 +5,12 @@ class EnemyBullet :
 {
 public:
     EnemyBullet(GameObject* parent);
-
     ~EnemyBullet();
-
     void Initialize() override;
-
     void Update() override;
-
     void Draw() override;
-
     void Release() override;
-
     void SetDirection(XMFLOAT3 direction) { shootDirection_ = direction; }
-
 	void SetSpawnPosition( const XMFLOAT3& position) { transform_.position_ = position; }
 private:
     int hModel_;

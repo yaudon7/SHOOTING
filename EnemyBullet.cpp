@@ -20,7 +20,7 @@ void EnemyBullet::Initialize()
 	hModel_ = Model::Load("EnemyBullet.fbx");
 	assert(hModel_ >= 0);
 
-	speed_ = 0.2f;
+	speed_ = 0.6f;
 
 	transform_.scale_ = { 0.4f,0.4f,0.4f };
 
@@ -34,7 +34,7 @@ void EnemyBullet::Update()
 	transform_.position_.y += shootDirection_.y * speed_;
 	transform_.position_.z += shootDirection_.z * speed_;
 
-	if (transform_.position_.z < -50.0f)
+	if (transform_.position_.z < -20.0f)
 	{
 		KillMe();
 	}

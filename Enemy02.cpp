@@ -30,8 +30,6 @@ void Enemy02::Initialize()
 	hitModel_ = Model::Load("EnemyHit.fbx");
 	assert(hitModel_ >= 0);
 
-	transform_.scale_ = { 0.7f, 0.7f, 0.7f };
-
 	speed_ = 3.0f;
 	health_ = 3;
 	roundsLeft_ = 1;
@@ -40,7 +38,7 @@ void Enemy02::Initialize()
 void Enemy02::Update()
 {
 	float dt = 1.0f / 60.0f;
-
+	//状態ごとの更新
 	switch (currentState_)
 	{
 	case EnemyState::APPROACH:

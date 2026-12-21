@@ -23,7 +23,7 @@ void PlayerBullet::Initialize()
 
 	transform_.scale_ = { 0.4f, 0.4f, 0.4f };
 
-	speed_ = 0.5f;
+	speed_ = 1.0f;
 
 	// 当たり判定を追加
 	Collider* collider = new SphereCollider({ 0, 0, 0 }, 0.5f);
@@ -32,20 +32,16 @@ void PlayerBullet::Initialize()
 
 void PlayerBullet::Update()
 {
-	//--------------------------------------------------------------------------
 	//PlayerBulletとEnemyBulletの当たり判定
-	//--------------------------------------------------------------------------
 	CollisionEnemyBullet();
-	//--------------------------------------------------
+
 	//移動処理
-	//--------------------------------------------------
 	transform_.position_.x -= shootDirection_.x * speed_;
 	transform_.position_.y -= shootDirection_.y * speed_;
 	transform_.position_.z -= shootDirection_.z * speed_;
-	//-----------------------------------
+
 	//削除処理
-	//-----------------------------------
-	if (transform_.position_.z < -100.0f)
+	if (transform_.position_.z > 50.0f)
 	{
 		KillMe();
 	}

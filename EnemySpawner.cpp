@@ -23,6 +23,7 @@ void EnemySpawner::Initialize()
 
 void EnemySpawner::Update()
 {
+	//ゲームクリアなら終了
 	if (isGameCleared_)
 		return;
 
@@ -45,6 +46,7 @@ void EnemySpawner::Update()
 	{
 		isWaiting_ = false;
 		currentWave_++;
+		//最後のウェーブが終了したらクリア
 		if (currentWave_ > MAX_WAVE)
 		{
 			isGameCleared_ = true;
@@ -53,9 +55,6 @@ void EnemySpawner::Update()
 		}
 		SpawnWave();
 	}
-	
-
-
 }
 
 void EnemySpawner::Draw()
@@ -68,37 +67,61 @@ void EnemySpawner::Release()
 
 void EnemySpawner::SpawnWave()
 {
+	//ウェーブごとに敵を生成
 	switch (currentWave_)
 	{
 	case 1:
 	{
 		Enemy01* enemy01 = Instantiate<Enemy01>(GetParent());
-		enemy01->SetSpawnPosition({ 0.0f,0.0f,20.0f });
+		enemy01->SetSpawnPosition({ 0.0f,0.0f,30.0f });
+		Enemy01* enemy02 = Instantiate<Enemy01>(GetParent());
+		enemy02->SetSpawnPosition({ -12.0f,0.0f,30.0f });
+		Enemy01* enemy03 = Instantiate<Enemy01>(GetParent());
+		enemy03->SetSpawnPosition({ 12.0f,0.0f,30.0f });
 		break;
 	}
 	case 2:
 	{
+		Enemy02* enemy01 = Instantiate<Enemy02>(GetParent());
+		enemy01->SetSpawnPosition({ 2.0f,2.0f,30.0f });
 		Enemy02* enemy02 = Instantiate<Enemy02>(GetParent());
-		enemy02->SetSpawnPosition({ 2.0f,2.0f,10.0f });
+		enemy02->SetSpawnPosition({ 2.0f,4.0f,30.0f });
+		Enemy02* enemy03 = Instantiate<Enemy02>(GetParent());
+		enemy03->SetSpawnPosition({ 2.0f,6.0f,30.0f });
+		Enemy02* enemy04 = Instantiate<Enemy02>(GetParent());
+		enemy04->SetSpawnPosition({ 2.0f,8.0f,30.0f });
+		Enemy02* enemy05 = Instantiate<Enemy02>(GetParent());
+		enemy05->SetSpawnPosition({ 2.0f,10.0f,30.0f });
 		break;
 	}
 	case 3:
 	{
-		Instantiate<Enemy01>(GetParent());
-		Instantiate<Enemy02>(GetParent());
+		Enemy01* enemy01 = Instantiate<Enemy01>(GetParent());
+		enemy01->SetSpawnPosition({ -12.0f,10.0f,30.0f });
+		Enemy01* enemy02 = Instantiate<Enemy01>(GetParent());
+		enemy02->SetSpawnPosition({ 12.0f,10.0f,30.0f });
+		Enemy01* enemy03 = Instantiate<Enemy01>(GetParent());
+		enemy03->SetSpawnPosition({ -12.0f,-10.0f,30.0f });
+		Enemy01* enemy04 = Instantiate<Enemy01>(GetParent());
+		enemy04->SetSpawnPosition({ 12.0f,-10.0f,30.0f });
+		Enemy02* enemy05 = Instantiate<Enemy02>(GetParent());
+		enemy05->SetSpawnPosition({ 6.0f,5.0f,30.0f });
+		Enemy02* enemy06 = Instantiate<Enemy02>(GetParent());
+		enemy06->SetSpawnPosition({ -6.0f,5.0f,30.0f });
+		Enemy02* enemy07 = Instantiate<Enemy02>(GetParent());
+		enemy07->SetSpawnPosition({ 6.0f,-5.0f,30.0f });
+		Enemy02* enemy08 = Instantiate<Enemy02>(GetParent());
+		enemy08->SetSpawnPosition({ -6.0f,-5.0f,30.0f });
 		break;
 	}
 	case 4:
 	{
-		Instantiate<Enemy02>(GetParent());
-		Instantiate<Enemy02>(GetParent());
+		//BOSS予定
 		break;
 	}
 	default:
 		break;
 	}
-
-	OutputDebugStringA(("Wave " + std::to_string(currentWave_) + " spawned.\n").c_str());
 }
 
 bool EnemySpawner::AreAllEnemiesDefeated()

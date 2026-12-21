@@ -137,8 +137,8 @@ namespace Image
 
 		_datas[handle]->rect.left = x;
 		_datas[handle]->rect.top = y;
-		_datas[handle]->rect.right = width;
-		_datas[handle]->rect.bottom = height;
+		_datas[handle]->rect.right = x + width;
+		_datas[handle]->rect.bottom = y + height;
 	}
 
 

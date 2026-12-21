@@ -24,7 +24,9 @@ Player::Player(GameObject* parent)
     velocity_(0.0f, 0.0f, 0.0f),
     shootCoolTim_(0.0f),
     roundsLeft(0),
-    reloadTim_(0)
+    reloadTim_(0),
+    damageIntarval_(0),
+    isHit_(false)
    
 {
 }
@@ -47,32 +49,29 @@ void Player::Initialize()
     AddCollider(collider);
 
     HP_ = 5;
-    maxSpeed_ = 5.0f;
-    acceleration_ = 2.0f;
+    maxSpeed_ = 8.0f;
+    acceleration_ = 3.0f;
     deceleration_ = 2.0f;
-    shootCoolTim_ = 0.0f;
     roundsLeft = 20;
-    reloadTim_ = 0.0f;
 }
 
 void Player::Update()
 {
+
     //仮のdeltaTime
     float dt = 1.0f / 60.0f;
 
     //入力した方向
     XMFLOAT3 inputDirection = { 0.0f,0.0f,0.0f };
 
-    //-----------------------------------------------------
     // 弾を発射
-    // ----------------------------------------------------
       // 左クリックしたとき
     if (Input::IsMouseButton(0) &&
         shootCoolTim_ <= 0)
     {
         if (roundsLeft <= 0 && reloadTim_ <= 0)
         {
-            roundsLeft = 30;
+            roundsLeft = 20;
         }
         //残弾数減少
         if (roundsLeft > 0)
@@ -165,9 +164,7 @@ void Player::Update()
             pBullet->SetDirection(shootDirection_);
         }
     }
-    //-------------------------------------------------------------
     //PlayerとEnemyBulletの衝突処理
-    //-------------------------------------------------------------
     std::list<GameObject*>* children = GetParent()->GetChildList();
 
     for (auto it = children->begin(); it != children->end();it++)
@@ -180,15 +177,15 @@ void Player::Update()
         if (obj->GetObjectName() != "EnemyBullet")
             continue;
 
-        if (IsHitDistance(obj, 1.0f))
+        if (IsHitDistance(obj, 1.0f) && damageIntarval_ <= 0.0f)
         {
+            isHit_ = true;
             HP_--;
+            damageIntarval_ = 1.0f;
             obj->KillMe();
         }
     }
-    //---------------------------------------------------
     //移動処理
-    //---------------------------------------------------
     if (Input::IsKey(DIK_W))
     {
         inputDirection.y += 1.0f;
@@ -256,14 +253,47 @@ void Player::Update()
         velocity_.x = velocity_.x / speed * maxSpeed_;
         velocity_.y = velocity_.y / speed * maxSpeed_;
     }
-    //-----------------------------------------
     //位置を更新
-    //-----------------------------------------
     transform_.position_.x += velocity_.x * dt;
     transform_.position_.y += velocity_.y * dt;
-    //-----------------------------------------
+
+    const float minX = -8.0f;
+    const float minY = -5.0f;
+    const float maxX = 8.0f;
+    const float maxY = 6.0f;
+
+    //移動範囲の制限
+    if (transform_.position_.x < minX)
+    {
+        transform_.position_.x = minX;
+
+        if(velocity_.x < 0.0f)
+           velocity_.x = 0.0f;
+    }
+    else if (transform_.position_.x > maxX)
+    {
+        transform_.position_.x = maxX;
+
+        if(velocity_.x > 0.0f)
+           velocity_.x = 0.0f;
+    }
+
+    if (transform_.position_.y < minY)
+    {
+        transform_.position_.y = minY;
+
+        if(velocity_.y < 0.0f)
+           velocity_.y = 0.0f;
+    }
+    else if (transform_.position_.y > maxY)
+    {
+        transform_.position_.y = maxY;
+
+        if(velocity_.y > 0.0f)
+           velocity_.y = 0.0f;
+    }
+
     //クールタイム処理
-    //-----------------------------------------
     if (shootCoolTim_ > 0)
     {
         shootCoolTim_ -= dt;
@@ -281,6 +311,16 @@ void Player::Update()
     {
         reloadTim_ = 0.0f;
     }
+
+    if (damageIntarval_ > 0)
+    {
+        damageIntarval_ -= dt;
+    }
+    else if (damageIntarval_ <= 0.0f)
+    {
+        isHit_ = false;
+        damageIntarval_ = 0.0f;
+    }
 }
 
 void Player::Draw()
@@ -297,4 +337,3 @@ void Player::Release()
         hModel_ = -1;
     }
 }
-
